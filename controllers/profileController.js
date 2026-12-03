@@ -1,5 +1,6 @@
 const { UserStore } = require('../models/User');
 const { SubscriptionPlanStore } = require('../models/SubscriptionPlan');
+const { default: mongoose } = require('mongoose');
 
 // @desc    Get user profile details
 // @route   GET /api/user/profile
