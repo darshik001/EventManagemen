@@ -2,7 +2,6 @@ const mongoose = require('mongoose');
 const ModelStore = require('./store');
 
 const SubscriptionPlanSchema = new mongoose.Schema({
-  _id: { type: String, default: () => new mongoose.Types.ObjectId().toString() },
   title: { type: String, required: true },
   price: { type: Number, required: true },
   duration: { type: String, required: true }, // e.g. "Monthly", "Yearly", "Lifetime"
