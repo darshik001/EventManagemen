@@ -130,9 +130,7 @@ const updateUserPlan = async (req, res) => {
       planTitle: plan.title,
       status: 'active',
       startDate: new Date().toISOString(),
-      endDate: plan.duration === 'Yearly' 
-        ? new Date(Date.now() + 365*24*60*60*1000).toISOString()
-        : new Date(Date.now() + 30*24*60*60*1000).toISOString()
+      endDate: plan.duration === 'Yearly' ? new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString() : new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
     };
 
     const updatedUser = await UserStore.findByIdAndUpdate(userId, { subscription: subscriptionData }, { new: true });
@@ -144,6 +142,7 @@ const updateUserPlan = async (req, res) => {
       data: userData
     });
   } catch (error) {
+    console.log(error)
     return res.status(500).json({ success: false, message: 'Update user plan error', error: error.message });
   }
 };
