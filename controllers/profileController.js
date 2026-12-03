@@ -5,34 +5,62 @@ const { SubscriptionPlanStore } = require('../models/SubscriptionPlan');
 // @route   GET /api/user/profile
 const getProfile = async (req, res) => {
   try {
-    const user = await UserStore.findById(req.user._id || req.user.id);
+
+    const user = await UserStore.findById(
+      req.user._id || req.user.id
+    );
+
     if (!user) {
-      return res.status(404).json({ success: false, message: 'Profile not found' });
+      return res.status(404).json({
+        success: false,
+        message: 'Profile not found'
+      });
     }
 
-    const planId = user.subscription?.planId || 'free_plan';
-    const plan = await SubscriptionPlanStore.findById(planId);
+    const planId = user.subscription?.planId;
 
-    const { password, ...userData } = user;
+    let plan = null;
+
+    // Fetch plan only if valid ObjectId
+    if (planId && mongoose.isObjectIdOrHexString(planId)) {
+      plan = await SubscriptionPlanStore.findById(planId);
+    }
+
+    // Default Free Plan Permissions
+    const defaultPermissions = {
+      maxPosts: 5,
+      maxNotes: 10,
+      canAccessAudio: false,
+      canAccessDrawing: false,
+      canAccessAppointments: false,
+      canAccessChecklist: true,
+      canAccessLocation: true
+    };
+
+    const userData = user.toObject
+      ? user.toObject()
+      : { ...user };
+
+    delete userData.password;
 
     return res.status(200).json({
       success: true,
       data: {
         ...userData,
-        activePlanPermissions: plan?.permissions || {
-          maxPosts: 5,
-          maxNotes: 10,
-          canAccessAudio: false,
-          canAccessDrawing: false,
-          canAccessAppointments: false,
-          canAccessChecklist: true,
-          canAccessLocation: true
-        }
+        activePlanPermissions: plan?.permissions || defaultPermissions
       }
     });
+
   } catch (error) {
-    console.log(error)
-    return res.status(500).json({ success: false, message: 'Get profile error', error: error.message });
+
+    console.log(error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'Get profile error',
+      error: error.message
+    });
+
   }
 };
 
