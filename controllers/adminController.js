@@ -119,7 +119,7 @@ const updateUserPlan = async (req, res) => {
   try {
     const { userId } = req.params;
     const { planId } = req.body;
-
+    console.log(req.body)
     const plan = await SubscriptionPlanStore.findById(planId);
     if (!plan) {
       return res.status(404).json({ success: false, message: 'Subscription plan not found' });
@@ -142,7 +142,6 @@ const updateUserPlan = async (req, res) => {
       data: userData
     });
   } catch (error) {
-    console.log(error)
     return res.status(500).json({ success: false, message: 'Update user plan error', error: error.message });
   }
 };
