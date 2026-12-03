@@ -141,7 +141,6 @@ const GoogleLogin = async (req, res) => {
       return res.status(422).json({ success: false, message: "GoogleIdToken is Required" });
     }
 
-    console.log(GoogleIdToken)
     let decoded
     try {
 
@@ -157,7 +156,7 @@ const GoogleLogin = async (req, res) => {
     }
 
     let user = await UserStore.findOne({ email: decoded.email })
-    console.log(user)
+
     if (!user) {
       user = await UserStore.create({ fullName: decoded.name, email: decoded.email, googleId: decoded.sub })
     }
@@ -188,6 +187,7 @@ const GoogleLogin = async (req, res) => {
       }
     });
   } catch (error) {
+    console.log(error)
     return res.status(500).json({ success: false, message: 'Server login error', error: error.message });
 
   }
