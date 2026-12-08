@@ -25,6 +25,7 @@ app.set("views", path.join(process.cwd(), "views"));
 
 app.get('/reset-password/:token',ResetPasswordpage)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 
 // Routes
 app.use('/api/user', userRoutes);
