@@ -40,6 +40,8 @@ const checkPlanFeature = (featureName) => {
   };
 };
 
+// Temporarily disabled: uncomment below and remove the bypass functions when limits need to be enforced again
+/*
 const checkPostCreationLimit = async (req, res, next) => {
   try {
     const user = req.user;
@@ -62,7 +64,14 @@ const checkPostCreationLimit = async (req, res, next) => {
     return res.status(500).json({ success: false, message: 'Limit check error', error: error.message });
   }
 };
+*/
 
+const checkPostCreationLimit = (req, res, next) => {
+  return next();
+};
+
+// Temporarily disabled: uncomment below and remove the bypass functions when limits need to be enforced again
+/*
 const checkNoteCreationLimit = async (req, res, next) => {
   try {
     const user = req.user;
@@ -84,6 +93,11 @@ const checkNoteCreationLimit = async (req, res, next) => {
   } catch (error) {
     return res.status(500).json({ success: false, message: 'Limit check error', error: error.message });
   }
+};
+*/
+
+const checkNoteCreationLimit = (req, res, next) => {
+  return next();
 };
 
 module.exports = {
